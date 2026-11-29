@@ -15,7 +15,6 @@ export function UsersList() {
     search,
     page,
     pageSize,
-    deleted,
     show,
     role,
     dateJoinedAfter,
@@ -28,7 +27,6 @@ export function UsersList() {
       search,
       page,
       page_size: pageSize,
-      deleted,
       show,
       role,
       date_joined_after: dateJoinedAfter,
@@ -55,7 +53,6 @@ export function UsersList() {
         filters={
           <UsersFilters
             values={{
-              deleted,
               show,
               role,
               date_joined_after: dateJoinedAfter,
@@ -65,7 +62,6 @@ export function UsersList() {
               navigate({
                 search: (prev) => ({
                   ...prev,
-                  deleted: newFilters.deleted,
                   show: newFilters.show,
                   role: newFilters.role,
                   dateJoinedAfter: newFilters.date_joined_after ?? undefined,
