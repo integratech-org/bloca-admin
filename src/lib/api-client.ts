@@ -2,13 +2,34 @@ import Axios, { type InternalAxiosRequestConfig } from "axios"
 
 // import { useNotifications } from "@/components/ui/notifications"
 import { env } from "@/config/env"
+import { getCSRFToken } from "./django"
 // import { paths } from "@/config/paths"
 
-function authRequestInterceptor(config: InternalAxiosRequestConfig) {
+async function authRequestInterceptor(config: InternalAxiosRequestConfig) {
   if (config.headers) {
     config.headers.Accept = "application/json"
   }
   config.withCredentials = true
+
+  if (
+    ["GET", "HEAD", "OPTIONS", "TRACE"].includes(
+      config.method?.toLowerCase() ?? "get"
+    )
+  ) {
+    return config
+  }
+
+  let token = getCSRFToken()
+  if (!token) {
+    await Axios.get(`${env.API_URL}/_allauth/browser/v1/config`, {
+      withCredentials: true,
+    })
+    token = getCSRFToken()
+  }
+  if (token) {
+    config.headers["X-CSRFToken"] = token
+  }
+
   return config
 }
 
