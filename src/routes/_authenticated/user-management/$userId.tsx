@@ -10,7 +10,9 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu"
 import { ChevronDown, ArrowLeft } from "lucide-react"
-import { mockUsers } from "@/features/user-management/data/mock-users"
+// import { mockUsers } from "@/features/user-management/data/mock-users"
+import { useUser } from "@/features/user-management/api/get-user"
+import { Spinner } from "@/components/ui/spinner"
 
 export const Route = createFileRoute("/_authenticated/user-management/$userId")(
   {
@@ -24,12 +26,22 @@ function UserDetailPage() {
   const { userId } = useParams({
     from: "/_authenticated/user-management/$userId",
   })
-  const user = mockUsers.find((u) => u.id === userId)
+  const userQuery = useUser({ userId })
+
+  // Loading State
+  if (userQuery.isLoading) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-6">
+        <Spinner />
+        <p className="text-sm text-muted-foreground">Loading user details...</p>
+      </div>
+    )
+  }
 
   // User Not Found Fallback
-  if (!user) {
+  if (!userQuery.data) {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 py-20">
+      <div className="flex flex-1 flex-col items-center justify-center gap-6">
         <div className="text-center">
           <h2 className="text-2xl font-semibold">User Not Found</h2>
           <p className="mt-2 text-muted-foreground">
@@ -44,6 +56,8 @@ function UserDetailPage() {
       </div>
     )
   }
+
+  const user = userQuery.data
 
   return (
     <div className="flex flex-col gap-8 lg:flex-1">
@@ -84,7 +98,7 @@ function UserDetailPage() {
           <p className="mt-2 text-xs text-muted-foreground">
             Current user:{" "}
             <span className="font-mono">
-              {user.firstName} {user.lastName}
+              {user.first_name} {user.last_name}
             </span>{" "}
             ({user.id})
           </p>
