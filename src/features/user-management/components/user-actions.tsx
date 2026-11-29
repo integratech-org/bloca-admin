@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu"
-import { MoreHorizontal, Trash2, Eye, Pencil } from "lucide-react"
+import { MoreHorizontal, CheckCircle, Ban, Eye, Pencil } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import type { UserOut } from "@/client"
 
@@ -46,14 +46,19 @@ export function UserActions({ user }: { user: UserOut }) {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+
         <DropdownMenuGroup>
-          <DropdownMenuItem
-            onClick={() => console.log("Delete", user.id)}
-            variant="destructive"
-          >
-            <Trash2 className="mr-2 h-4 w-4" />
-            Delete User
-          </DropdownMenuItem>
+          {user.is_active ? (
+            <DropdownMenuItem onClick={handleDisableUser} variant="destructive">
+              <Ban className="mr-2 h-4 w-4" />
+              Disable User
+            </DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem onClick={handleEnableUser}>
+              <CheckCircle className="mr-2 h-4 w-4" />
+              Enable User
+            </DropdownMenuItem>
+          )}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
