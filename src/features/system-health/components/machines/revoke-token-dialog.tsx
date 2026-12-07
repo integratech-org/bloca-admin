@@ -53,7 +53,7 @@ export function RevokeTokenDialog() {
         <DialogHeader>
           <DialogTitle>Revoke token?</DialogTitle>
           <DialogDescription>
-            This will permanently revoke the device token for {machine?.name}.
+            This will permanently revoke the machine token for {machine?.name}.
             The machine will stop working immediately and won't be able to
             connect until you issue a new token.
           </DialogDescription>

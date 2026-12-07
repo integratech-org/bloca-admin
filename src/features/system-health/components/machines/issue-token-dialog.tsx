@@ -26,14 +26,14 @@ const COPY: Record<
   active: {
     title: "Rotate token?",
     description: (name) =>
-      `This will generate a new device token for ${name}. The current token stops working immediately, so you'll need to update the machine's edge config.`,
+      `This will generate a new machine token for ${name}. The current token stops working immediately, so you'll need to update the machine's edge config.`,
     confirm: "Rotate token",
     pending: "Rotating...",
   },
   not_issued: {
     title: "Issue a new token?",
     description: (name) =>
-      `This will generate a device token for ${name}. You'll only see it once, so copy it right away.`,
+      `This will generate a machine token for ${name}. You'll only see it once, so copy it right away.`,
     confirm: "Issue token",
     pending: "Issuing...",
   },
