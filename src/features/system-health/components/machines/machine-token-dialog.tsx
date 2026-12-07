@@ -29,17 +29,17 @@ const COPY: Record<
   created: {
     title: "Machine created",
     description: (name) =>
-      `${name} is registered. Copy its device token and add it to the machine's edge config.`,
+      `${name} is registered. Copy its machine token and add it to the machine's edge config.`,
   },
   issued: {
-    title: "Device token issued",
+    title: "Machine token issued",
     description: (name) =>
-      `${name} now has a device token. Copy it and add it to the machine's edge config.`,
+      `${name} now has a machine token. Copy it and add it to the machine's edge config.`,
   },
   rotated: {
-    title: "Device token rotated",
+    title: "Machine token rotated",
     description: (name) =>
-      `${name} has a new device token. The old one no longer works, so copy this and update the machine's edge config.`,
+      `${name} has a new machine token. The old one no longer works, so copy this and update the machine's edge config.`,
   },
 }
 
@@ -51,7 +51,7 @@ export function MachineTokenDialog() {
   const reset = useMachineTokenStore((s) => s.reset)
 
   const copy = COPY[mode]
-  const output = machine?.token ? `DEVICE_TOKEN=${machine.token}` : ""
+  const output = machine?.token ? `MACHINE_TOKEN=${machine.token}` : ""
 
   return (
     <AlertDialog
