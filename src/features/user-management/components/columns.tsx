@@ -15,11 +15,18 @@ export const columns = columnHelper.columns([
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         {/* Avatar circle */}
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium">
-          {row.original.first_name?.[0] ?? ""}
-          {row.original.last_name?.[0] ?? ""}
-        </div>
-
+        {row.original.avatar ? (
+          <img
+            src={row.original.avatar}
+            alt={`${row.original.first_name} ${row.original.last_name}`}
+            className="h-10 w-10 shrink-0 rounded-full object-cover"
+          />
+        ) : (
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium">
+            {row.original.first_name?.[0] ?? ""}
+            {row.original.last_name?.[0] ?? ""}
+          </div>
+        )}
         {/* Name + Email */}
         <div className="flex flex-col">
           <span className="font-medium">
