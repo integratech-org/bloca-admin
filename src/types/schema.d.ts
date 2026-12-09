@@ -12,10 +12,10 @@ export interface paths {
             cookie?: never;
         };
         /** Get Machines */
-        get: operations["machine_get_machines_ad5bf7bf"];
+        get: operations["machine_get_machines_008ebb3f"];
         put?: never;
         /** Create Machine */
-        post: operations["machine_create_machine_de03a3e0"];
+        post: operations["machine_create_machine_77eb4e34"];
         delete?: never;
         options?: never;
         head?: never;
@@ -30,15 +30,15 @@ export interface paths {
             cookie?: never;
         };
         /** Get Machine */
-        get: operations["machine_get_machine_5dcb3516"];
+        get: operations["machine_get_machine_51a1b74f"];
         put?: never;
         post?: never;
         /** Delete Machine */
-        delete: operations["machine_delete_machine_483b04a9"];
+        delete: operations["machine_delete_machine_abca4ab1"];
         options?: never;
         head?: never;
         /** Update Machine */
-        patch: operations["machine_update_machine_f31586fe"];
+        patch: operations["machine_update_machine_2860b1c4"];
         trace?: never;
     };
     "/api/machines/{machine_id}/restore/": {
@@ -51,7 +51,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Restore Machine */
-        post: operations["machine_restore_machine_ee462b9f"];
+        post: operations["machine_restore_machine_7affd758"];
         delete?: never;
         options?: never;
         head?: never;
@@ -68,7 +68,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Issue Token */
-        post: operations["machine_issue_token_d5e458fb"];
+        post: operations["machine_issue_token_7da44fb2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -85,7 +85,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Revoke Token */
-        post: operations["machine_revoke_token_0930c3bc"];
+        post: operations["machine_revoke_token_ae4459d7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -100,7 +100,7 @@ export interface paths {
             cookie?: never;
         };
         /** Stream */
-        get: operations["machine_stream_187463f1"];
+        get: operations["machine_stream_cac20cba"];
         put?: never;
         post?: never;
         delete?: never;
@@ -117,10 +117,10 @@ export interface paths {
             cookie?: never;
         };
         /** Get Users */
-        get: operations["users_get_users_7c429cb6"];
+        get: operations["users_get_users_04719713"];
         put?: never;
         /** Create User */
-        post: operations["users_create_user_eea53903"];
+        post: operations["users_create_user_a36c4ee6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -135,11 +135,11 @@ export interface paths {
             cookie?: never;
         };
         /** Get User */
-        get: operations["users_get_user_1f14f67d"];
+        get: operations["users_get_user_0e27fbba"];
         put?: never;
         post?: never;
         /** Delete User */
-        delete: operations["users_delete_user_6f875bf0"];
+        delete: operations["users_delete_user_efd1a75f"];
         options?: never;
         head?: never;
         patch?: never;
@@ -155,7 +155,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Disable User */
-        post: operations["users_disable_user_c76b4d01"];
+        post: operations["users_disable_user_1346370c"];
         delete?: never;
         options?: never;
         head?: never;
@@ -172,7 +172,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Enable User */
-        post: operations["users_enable_user_c3fefd0a"];
+        post: operations["users_enable_user_97f468fe"];
         delete?: never;
         options?: never;
         head?: never;
@@ -189,8 +189,26 @@ export interface paths {
         get?: never;
         put?: never;
         /** Restore User */
-        post: operations["users_restore_user_e1486fb3"];
+        post: operations["users_restore_user_eb2a4847"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/{user_id}/avatar/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Avatar */
+        post: operations["users_upload_avatar_95df4f1a"];
+        /** Delete Avatar */
+        delete: operations["users_delete_avatar_b51298dc"];
         options?: never;
         head?: never;
         patch?: never;
@@ -402,6 +420,8 @@ export interface components {
             date_joined?: string;
             /** Last Login */
             last_login?: string | null;
+            /** Avatar */
+            avatar?: string | null;
         };
         /** UserCreateOut */
         UserCreateOut: {
@@ -444,7 +464,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    machine_get_machines_ad5bf7bf: {
+    machine_get_machines_008ebb3f: {
         parameters: {
             query?: {
                 deleted?: "exclude" | "only" | "include";
@@ -473,7 +493,7 @@ export interface operations {
             };
         };
     };
-    machine_create_machine_de03a3e0: {
+    machine_create_machine_77eb4e34: {
         parameters: {
             query?: never;
             header?: never;
@@ -497,7 +517,7 @@ export interface operations {
             };
         };
     };
-    machine_get_machine_5dcb3516: {
+    machine_get_machine_51a1b74f: {
         parameters: {
             query?: never;
             header?: never;
@@ -519,7 +539,7 @@ export interface operations {
             };
         };
     };
-    machine_delete_machine_483b04a9: {
+    machine_delete_machine_abca4ab1: {
         parameters: {
             query?: never;
             header?: never;
@@ -539,7 +559,7 @@ export interface operations {
             };
         };
     };
-    machine_update_machine_f31586fe: {
+    machine_update_machine_2860b1c4: {
         parameters: {
             query?: never;
             header?: never;
@@ -565,7 +585,7 @@ export interface operations {
             };
         };
     };
-    machine_restore_machine_ee462b9f: {
+    machine_restore_machine_7affd758: {
         parameters: {
             query?: never;
             header?: never;
@@ -585,7 +605,7 @@ export interface operations {
             };
         };
     };
-    machine_issue_token_d5e458fb: {
+    machine_issue_token_7da44fb2: {
         parameters: {
             query?: never;
             header?: never;
@@ -607,7 +627,7 @@ export interface operations {
             };
         };
     };
-    machine_revoke_token_0930c3bc: {
+    machine_revoke_token_ae4459d7: {
         parameters: {
             query?: never;
             header?: never;
@@ -627,7 +647,7 @@ export interface operations {
             };
         };
     };
-    machine_stream_187463f1: {
+    machine_stream_cac20cba: {
         parameters: {
             query?: never;
             header?: never;
@@ -647,7 +667,7 @@ export interface operations {
             };
         };
     };
-    users_get_users_7c429cb6: {
+    users_get_users_04719713: {
         parameters: {
             query?: {
                 show?: "active" | "inactive" | "all";
@@ -677,7 +697,7 @@ export interface operations {
             };
         };
     };
-    users_create_user_eea53903: {
+    users_create_user_a36c4ee6: {
         parameters: {
             query?: never;
             header?: never;
@@ -701,7 +721,7 @@ export interface operations {
             };
         };
     };
-    users_get_user_1f14f67d: {
+    users_get_user_0e27fbba: {
         parameters: {
             query?: never;
             header?: never;
@@ -723,7 +743,7 @@ export interface operations {
             };
         };
     };
-    users_delete_user_6f875bf0: {
+    users_delete_user_efd1a75f: {
         parameters: {
             query?: never;
             header?: never;
@@ -743,7 +763,7 @@ export interface operations {
             };
         };
     };
-    users_disable_user_c76b4d01: {
+    users_disable_user_1346370c: {
         parameters: {
             query?: never;
             header?: never;
@@ -763,7 +783,7 @@ export interface operations {
             };
         };
     };
-    users_enable_user_c3fefd0a: {
+    users_enable_user_97f468fe: {
         parameters: {
             query?: never;
             header?: never;
@@ -783,7 +803,7 @@ export interface operations {
             };
         };
     };
-    users_restore_user_e1486fb3: {
+    users_restore_user_eb2a4847: {
         parameters: {
             query?: never;
             header?: never;
@@ -800,6 +820,60 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    users_upload_avatar_95df4f1a: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * File
+                     * Format: binary
+                     */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+        };
+    };
+    users_delete_avatar_b51298dc: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
             };
         };
     };
