@@ -7,7 +7,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { CalendarIcon, ListFilter } from "lucide-react"
-import { DELETED, ROLES, STATUS } from "../constants"
+import { ROLES, STATUS } from "../constants"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useState } from "react"
 import type { DateRange } from "react-day-picker"
@@ -24,10 +24,8 @@ import {
 } from "date-fns"
 import { FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field"
 import { Card, CardContent } from "@/components/ui/card"
-import type { Deleted } from "@/types/api"
 
 type FilterValues = {
-  deleted?: Deleted
   show?: "active" | "inactive" | "all"
   role?: "system_admin" | "admin" | "operator" | "all"
   date_joined_after?: string
@@ -56,7 +54,6 @@ export function UsersFilters({ values, onApply }: Props) {
 
   const [month, setMonth] = useState(today)
   const [open, setOpen] = useState(false)
-  const [deleted, setDeleted] = useState<Deleted>(values?.deleted ?? "exclude")
   const [show, setShow] = useState<"active" | "inactive" | "all">(
     values?.show ?? "active"
   )
@@ -91,12 +88,10 @@ export function UsersFilters({ values, onApply }: Props) {
           <Button
             variant="outline"
             onClick={() => {
-              setDeleted("exclude")
               setShow("active")
               setRole("all")
               setDate(undefined)
               onApply({
-                deleted: "exclude",
                 show: "active",
                 role: "all",
                 date_joined_after: undefined,
@@ -114,24 +109,6 @@ export function UsersFilters({ values, onApply }: Props) {
         <FieldGroup>
           <FieldSet>
             <FieldLegend variant="label">Status</FieldLegend>
-            <ToggleGroup
-              variant="outline"
-              value={[deleted]}
-              onValueChange={(v) => {
-                if (v[0]) setDeleted(v[0] as Deleted)
-              }}
-              className="flex flex-wrap justify-start"
-            >
-              {DELETED.map((option) => (
-                <ToggleGroupItem key={option.value} value={option.value}>
-                  {option.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </FieldSet>
-
-          <FieldSet>
-            <FieldLegend variant="label">Show</FieldLegend>
             <ToggleGroup
               variant="outline"
               value={[show]}
@@ -259,7 +236,6 @@ export function UsersFilters({ values, onApply }: Props) {
             size="sm"
             onClick={() => {
               onApply({
-                deleted,
                 show,
                 role,
                 date_joined_after: date?.from

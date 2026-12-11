@@ -8,11 +8,24 @@ import {
   DropdownMenuTrigger,
   DropdownMenuGroup,
 } from "@/components/ui/dropdown-menu"
-import { MoreHorizontal, Trash2, Eye, Pencil } from "lucide-react"
+import { MoreHorizontal, CheckCircle, Ban, Eye, Pencil } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import type { User } from "@/types/api"
+import { useDisableUser } from "../api/disable-user"
+import { useEnableUser } from "../api/enable-user"
 
 export function UserActions({ user }: { user: User }) {
+  const disableUserMutation = useDisableUser()
+  const enableUserMutation = useEnableUser()
+
+  const handleDisableUser = () => {
+    disableUserMutation.mutate({ userId: String(user.id) })
+  }
+
+  const handleEnableUser = () => {
+    enableUserMutation.mutate({ userId: String(user.id) })
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -46,14 +59,19 @@ export function UserActions({ user }: { user: User }) {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+
         <DropdownMenuGroup>
-          <DropdownMenuItem
-            onClick={() => console.log("Delete", user.id)}
-            variant="destructive"
-          >
-            <Trash2 className="mr-2 h-4 w-4" />
-            Delete User
-          </DropdownMenuItem>
+          {user.is_active ? (
+            <DropdownMenuItem onClick={handleDisableUser} variant="destructive">
+              <Ban className="mr-2 h-4 w-4" />
+              Disable User
+            </DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem onClick={handleEnableUser}>
+              <CheckCircle className="mr-2 h-4 w-4" />
+              Enable User
+            </DropdownMenuItem>
+          )}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
