@@ -1,14 +1,19 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getMachinesQueryOptions } from "./get-machines"
+import { machineRestoreMachine } from "@/client"
 
 export type RestoreMachineDTO = {
   machineId: string
 }
 
-export const restoreMachine = ({ machineId }: RestoreMachineDTO) => {
-  return api.post(`/api/machines/${machineId}/restore/`)
+export const restoreMachine = async ({ machineId }: RestoreMachineDTO) => {
+  const res = await machineRestoreMachine({
+    path: {
+      machine_id: machineId,
+    },
+  })
+  return res.data
 }
 
 type UseRestoreMachineOptions = {

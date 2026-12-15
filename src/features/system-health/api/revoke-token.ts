@@ -1,14 +1,19 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getMachinesQueryOptions } from "./get-machines"
+import { machineRevokeToken } from "@/client"
 
 export type RevokeTokenDTO = {
   machineId: string
 }
 
-export const revokeToken = ({ machineId }: RevokeTokenDTO) => {
-  return api.post(`/api/machines/${machineId}/token/revoke/`)
+export const revokeToken = async ({ machineId }: RevokeTokenDTO) => {
+  const res = await machineRevokeToken({
+    path: {
+      machine_id: machineId,
+    },
+  })
+  return res.data
 }
 
 type UseRevokeTokenOptions = {

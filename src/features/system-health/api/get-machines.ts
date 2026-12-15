@@ -1,18 +1,25 @@
 import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query"
 
-import { api } from "@/lib/api-client"
 import type { QueryConfig } from "@/lib/react-query"
-import type { MachineQuery, MachinePage } from "@/types/api"
+import {
+  machineGetMachines,
+  type MachineGetMachinesData,
+  type PaginatedResponseSchemaMachineOut,
+} from "@/client"
 
-export const getMachines = (
-  params: MachineQuery = {}
-): Promise<MachinePage> => {
-  return api.get("/api/machines", {
-    params,
+export const getMachines = async (
+  params: MachineGetMachinesData["query"] = {}
+): Promise<PaginatedResponseSchemaMachineOut> => {
+  const res = await machineGetMachines({
+    query: params,
+    throwOnError: true,
   })
+  return res.data
 }
 
-export const getMachinesQueryOptions = (params: MachineQuery = {}) => {
+export const getMachinesQueryOptions = (
+  params: MachineGetMachinesData["query"] = {}
+) => {
   return queryOptions({
     queryKey: ["machines", params],
     queryFn: () => getMachines(params),
@@ -20,7 +27,7 @@ export const getMachinesQueryOptions = (params: MachineQuery = {}) => {
 }
 
 type UseMachinesOptions = {
-  params?: MachineQuery
+  params?: MachineGetMachinesData["query"]
   queryConfig?: QueryConfig<typeof getMachinesQueryOptions>
 }
 

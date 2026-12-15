@@ -1,17 +1,22 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getMachinesQueryOptions } from "./get-machines"
-import type { MachineTokenResult } from "@/types/api"
+import { machineIssueToken, type MachineIssueTokenOut } from "@/client"
 
 export type IssueTokenDTO = {
   machineId: string
 }
 
-export const issueToken = ({
+export const issueToken = async ({
   machineId,
-}: IssueTokenDTO): Promise<MachineTokenResult> => {
-  return api.post(`/api/machines/${machineId}/token/`)
+}: IssueTokenDTO): Promise<MachineIssueTokenOut> => {
+  const res = await machineIssueToken({
+    path: {
+      machine_id: machineId,
+    },
+    throwOnError: true,
+  })
+  return res.data
 }
 
 type UseIssueTokenOptions = {
