@@ -361,6 +361,10 @@ export type PaginatedResponseSchemaUserOut = {
 export type UserOut = {
   role?: RoleEnum | null
   /**
+   * Avatar Url
+   */
+  avatar_url: string
+  /**
    * ID
    */
   id?: number | null
@@ -953,3 +957,55 @@ export type UsersRestoreUserResponses = {
 
 export type UsersRestoreUserResponse =
   UsersRestoreUserResponses[keyof UsersRestoreUserResponses]
+
+export type UsersDeleteAvatarData = {
+  body?: never
+  path: {
+    /**
+     * User Id
+     */
+    user_id: number
+  }
+  query?: never
+  url: "/api/users/{user_id}/avatar/"
+}
+
+export type UsersDeleteAvatarResponses = {
+  /**
+   * OK
+   */
+  200: UserOut
+}
+
+export type UsersDeleteAvatarResponse =
+  UsersDeleteAvatarResponses[keyof UsersDeleteAvatarResponses]
+
+export type UsersUploadAvatarData = {
+  /**
+   * FileParams
+   */
+  body: {
+    /**
+     * File
+     */
+    file: Blob | File
+  }
+  path: {
+    /**
+     * User Id
+     */
+    user_id: number
+  }
+  query?: never
+  url: "/api/users/{user_id}/avatar/"
+}
+
+export type UsersUploadAvatarResponses = {
+  /**
+   * OK
+   */
+  200: UserOut
+}
+
+export type UsersUploadAvatarResponse =
+  UsersUploadAvatarResponses[keyof UsersUploadAvatarResponses]

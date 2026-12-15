@@ -17,12 +17,14 @@ export {
   machineUpdateMachine,
   type Options,
   usersCreateUser,
+  usersDeleteAvatar,
   usersDeleteUser,
   usersDisableUser,
   usersEnableUser,
   usersGetUser,
   usersGetUsers,
   usersRestoreUser,
+  usersUploadAvatar,
 } from "./sdk.gen"
 export type {
   ClaimMachineSessionIn,
@@ -97,6 +99,9 @@ export type {
   UsersCreateUserData,
   UsersCreateUserResponse,
   UsersCreateUserResponses,
+  UsersDeleteAvatarData,
+  UsersDeleteAvatarResponse,
+  UsersDeleteAvatarResponses,
   UsersDeleteUserData,
   UsersDeleteUserResponse,
   UsersDeleteUserResponses,
@@ -115,4 +120,7 @@ export type {
   UsersRestoreUserData,
   UsersRestoreUserResponse,
   UsersRestoreUserResponses,
+  UsersUploadAvatarData,
+  UsersUploadAvatarResponse,
+  UsersUploadAvatarResponses,
 } from "./types.gen"

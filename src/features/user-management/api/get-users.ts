@@ -1,15 +1,24 @@
 import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query"
-import { api } from "@/lib/api-client"
 import type { QueryConfig } from "@/lib/react-query"
-import type { UserQuery, UserPage } from "@/types/api"
+import {
+  usersGetUsers,
+  type UsersGetUsersData,
+  type PaginatedResponseSchemaUserOut,
+} from "@/client"
 
-export const getUsers = (params: UserQuery = {}): Promise<UserPage> => {
-  return api.get("/api/users/", {
-    params,
+export const getUsers = async (
+  params: UsersGetUsersData["query"] = {}
+): Promise<PaginatedResponseSchemaUserOut> => {
+  const res = await usersGetUsers({
+    query: params,
+    throwOnError: true,
   })
+  return res.data
 }
 
-export const getUsersQueryOptions = (params: UserQuery = {}) => {
+export const getUsersQueryOptions = (
+  params: UsersGetUsersData["query"] = {}
+) => {
   return queryOptions({
     queryKey: ["users", params],
     queryFn: () => getUsers(params),
@@ -17,7 +26,7 @@ export const getUsersQueryOptions = (params: UserQuery = {}) => {
 }
 
 type UseUsersOptions = {
-  params?: UserQuery
+  params?: UsersGetUsersData["query"]
   queryConfig?: QueryConfig<typeof getUsersQueryOptions>
 }
 
