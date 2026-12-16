@@ -24,10 +24,10 @@ import {
 } from "date-fns"
 import { FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field"
 import { Card, CardContent } from "@/components/ui/card"
-import type { Deleted } from "@/types/api"
+import type { DeletedEnum } from "@/client"
 
 type FilterValues = {
-  deleted?: Deleted
+  deleted?: DeletedEnum
   show?: "active" | "inactive" | "all"
   role?: "system_admin" | "admin" | "operator" | "all"
   date_joined_after?: string
@@ -56,7 +56,9 @@ export function UsersFilters({ values, onApply }: Props) {
 
   const [month, setMonth] = useState(today)
   const [open, setOpen] = useState(false)
-  const [deleted, setDeleted] = useState<Deleted>(values?.deleted ?? "exclude")
+  const [deleted, setDeleted] = useState<DeletedEnum>(
+    values?.deleted ?? "exclude"
+  )
   const [show, setShow] = useState<"active" | "inactive" | "all">(
     values?.show ?? "active"
   )
@@ -118,7 +120,7 @@ export function UsersFilters({ values, onApply }: Props) {
               variant="outline"
               value={[deleted]}
               onValueChange={(v) => {
-                if (v[0]) setDeleted(v[0] as Deleted)
+                if (v[0]) setDeleted(v[0] as DeletedEnum)
               }}
               className="flex flex-wrap justify-start"
             >

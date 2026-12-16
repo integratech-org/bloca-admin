@@ -1,4 +1,4 @@
-import type { MachineCreateResult } from "@/types/api"
+import type { MachineCreateOut } from "@/client"
 import { create } from "zustand"
 
 export type MachineTokenMode = "created" | "rotated" | "issued"
@@ -6,8 +6,8 @@ export type MachineTokenMode = "created" | "rotated" | "issued"
 type MachineTokenStore = {
   open: boolean
   mode: MachineTokenMode
-  machine: MachineCreateResult | null
-  show: (machine: MachineCreateResult, mode: MachineTokenMode) => void
+  machine: MachineCreateOut | null
+  show: (machine: MachineCreateOut, mode: MachineTokenMode) => void
   close: () => void
   reset: () => void
 }

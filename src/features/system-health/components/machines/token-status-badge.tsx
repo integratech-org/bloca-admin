@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge"
-import type { TokenStatus } from "@/types/api"
+import type { TokenStatus } from "@/client"
 import { cva, type VariantProps } from "class-variance-authority"
 
 const tokenStatusBadgeVariants = cva("", {

@@ -27,11 +27,11 @@ import {
 import { useState } from "react"
 import type { DateRange } from "react-day-picker"
 import { Card, CardContent } from "@/components/ui/card"
-import type { MachineFilter, Deleted, TokenStatus } from "@/types/api"
+import type { MachineFilterSchema, DeletedEnum, TokenStatus } from "@/client"
 
 interface Props {
-  values: MachineFilter
-  onApply: (values: MachineFilter) => void
+  values: MachineFilterSchema
+  onApply: (values: MachineFilterSchema) => void
 }
 
 export function MachinesFilters({ values, onApply }: Props) {
@@ -67,7 +67,9 @@ export function MachinesFilters({ values, onApply }: Props) {
   const [month, setMonth] = useState(today)
 
   const [open, setOpen] = useState(false)
-  const [deleted, setDeleted] = useState<Deleted>(values?.deleted ?? "exclude")
+  const [deleted, setDeleted] = useState<DeletedEnum>(
+    values?.deleted ?? "exclude"
+  )
   const [tokenStatus, setTokenStatus] = useState<TokenStatus>(
     values?.token_status ?? "active"
   )
@@ -124,7 +126,7 @@ export function MachinesFilters({ values, onApply }: Props) {
               variant="outline"
               value={[deleted]}
               onValueChange={(v) => {
-                if (v[0]) setDeleted(v[0] as Deleted)
+                if (v[0]) setDeleted(v[0] as DeletedEnum)
               }}
               className="flex flex-wrap justify-start"
             >
