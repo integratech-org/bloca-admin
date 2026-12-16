@@ -10,9 +10,9 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { MoreHorizontal, Trash2, Eye, Pencil } from "lucide-react"
 import { Link } from "@tanstack/react-router"
-import type { User } from "@/types/api"
+import type { UserOut } from "@/client"
 
-export function UserActions({ user }: { user: User }) {
+export function UserActions({ user }: { user: UserOut }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger

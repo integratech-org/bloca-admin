@@ -1,10 +1,10 @@
-import type { Machine } from "@/types/api"
+import type { MachineOut } from "@/client"
 import { create } from "zustand"
 
 type IssueTokenStore = {
   open: boolean
-  machine: Machine | null
-  show: (machine: Machine) => void
+  machine: MachineOut | null
+  show: (machine: MachineOut) => void
   close: () => void
   reset: () => void
 }

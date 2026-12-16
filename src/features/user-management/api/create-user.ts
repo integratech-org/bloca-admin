@@ -1,23 +1,27 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
-import type { UserCreateInput, UserCreateResult } from "@/types/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import z from "zod"
 import { getUsersQueryOptions } from "./get-users"
+import {
+  usersCreateUser,
+  type UserCreateIn,
+  type UserCreateOut,
+} from "@/client"
 
 export const createUserInputSchema = z.object({
   email: z.string().email("Invalid email address"),
   first_name: z.string().min(1, "First name is required"),
   last_name: z.string().min(1, "Last name is required"),
   role: z.enum(["system_admin", "admin", "operator"]),
-}) satisfies z.ZodType<UserCreateInput>
+}) satisfies z.ZodType<UserCreateIn>
 
-export const createUser = ({
+export const createUser = async ({
   data,
 }: {
-  data: UserCreateInput
-}): Promise<UserCreateResult> => {
-  return api.post("/api/users/", data)
+  data: UserCreateIn
+}): Promise<UserCreateOut> => {
+  const res = await usersCreateUser({ body: data, throwOnError: true })
+  return res.data
 }
 
 type UseCreateUserOptions = {

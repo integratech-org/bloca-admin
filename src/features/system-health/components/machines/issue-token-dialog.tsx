@@ -1,4 +1,4 @@
-import type { TokenStatus } from "@/types/api"
+import type { TokenStatus } from "@/client"
 import { useIssueTokenStore } from "../../stores/issue-token-store"
 import {
   Dialog,

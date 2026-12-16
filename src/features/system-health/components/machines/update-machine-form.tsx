@@ -14,7 +14,7 @@ import {
   FieldError,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import type { Machine } from "@/types/api"
+import type { MachineOut } from "@/client"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import {
@@ -26,7 +26,7 @@ import { DashRing } from "@/components/loading-ui/dash-ring"
 import { useUpdateMachineStore } from "../../stores/update-machine-store"
 
 interface Props {
-  machine: Machine
+  machine: MachineOut
 }
 
 export function UpdateMachineForm({ machine }: Props) {

@@ -12,7 +12,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import type { Machine } from "@/types/api"
+import type { MachineOut } from "@/client"
 import {
   Ban,
   Eye,
@@ -29,7 +29,7 @@ import { useRevokeTokenStore } from "../../stores/revoke-token-store"
 import { useDeleteMachineStore } from "../../stores/delete-machine-store"
 import { useRestoreMachineStore } from "../../stores/restore-machine-store"
 
-export function MachinesRowActions({ machine }: { machine: Machine }) {
+export function MachinesRowActions({ machine }: { machine: MachineOut }) {
   const showUpdateMachineDialog = useUpdateMachineStore((s) => s.show)
   const showIssueTokenDialog = useIssueTokenStore((s) => s.show)
   const showRevokeTokenDialog = useRevokeTokenStore((s) => s.show)

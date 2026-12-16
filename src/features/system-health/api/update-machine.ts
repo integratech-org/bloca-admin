@@ -1,9 +1,12 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
-import type { MachineUpdateInput, MachineUpdateResult } from "@/types/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import z from "zod"
 import { getMachinesQueryOptions } from "./get-machines"
+import {
+  machineUpdateMachine,
+  type MachineUpdateIn,
+  type MachineUpdateOut,
+} from "@/client"
 
 export const updateMachineInputSchema = z.object({
   name: z
@@ -11,18 +14,25 @@ export const updateMachineInputSchema = z.object({
     .min(1, "Machine name is required")
     .max(100, "Machine name must be less than 100 characters"),
   site: z.string().max(100, "Site must be less than 100 characters").optional(),
-}) satisfies z.ZodType<MachineUpdateInput>
+}) satisfies z.ZodType<MachineUpdateIn>
 
 export type UpdateMachineDTO = {
-  data: MachineUpdateInput
+  data: MachineUpdateIn
   machineId: string
 }
 
-export const updateMachine = ({
+export const updateMachine = async ({
   data,
   machineId,
-}: UpdateMachineDTO): Promise<MachineUpdateResult> => {
-  return api.patch(`/api/machines/${machineId}/`, data)
+}: UpdateMachineDTO): Promise<MachineUpdateOut> => {
+  const res = await machineUpdateMachine({
+    body: data,
+    path: {
+      machine_id: machineId,
+    },
+    throwOnError: true,
+  })
+  return res.data
 }
 
 type UseUpdateMachineOptions = {

@@ -3,7 +3,6 @@ import Axios, { type InternalAxiosRequestConfig } from "axios"
 // import { useNotifications } from "@/components/ui/notifications"
 import { env } from "@/config/env"
 import { getCSRFToken } from "./django"
-// import { paths } from "@/config/paths"
 
 async function authRequestInterceptor(config: InternalAxiosRequestConfig) {
   if (config.headers) {
@@ -40,7 +39,7 @@ export const api = Axios.create({
 api.interceptors.request.use(authRequestInterceptor)
 api.interceptors.response.use(
   (response) => {
-    return response.data
+    return response
   },
   (error) => {
     // TODO: handle errors and show notifications

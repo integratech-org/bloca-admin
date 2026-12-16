@@ -1,14 +1,19 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { getMachinesQueryOptions } from "./get-machines"
+import { machineDeleteMachine } from "@/client"
 
 export type DeleteMachineDTO = {
   machineId: string
 }
 
-export const deleteMachine = ({ machineId }: DeleteMachineDTO) => {
-  return api.delete(`/api/machines/${machineId}/`)
+export const deleteMachine = async ({ machineId }: DeleteMachineDTO) => {
+  const res = await machineDeleteMachine({
+    path: {
+      machine_id: machineId,
+    },
+  })
+  return res.data
 }
 
 type UseDeleteMachineOptions = {

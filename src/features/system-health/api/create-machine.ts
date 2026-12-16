@@ -1,9 +1,12 @@
-import { api } from "@/lib/api-client"
 import type { MutationConfig } from "@/lib/react-query"
-import type { MachineCreateInput, MachineCreateResult } from "@/types/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import z from "zod"
 import { getMachinesQueryOptions } from "./get-machines"
+import {
+  machineCreateMachine,
+  type MachineCreateIn,
+  type MachineCreateOut,
+} from "@/client"
 
 export const createMachineInputSchema = z.object({
   name: z
@@ -11,14 +14,15 @@ export const createMachineInputSchema = z.object({
     .min(1, "Machine name is required")
     .max(100, "Machine name must be less than 100 characters"),
   site: z.string().max(100, "Site must be less than 100 characters").optional(),
-}) satisfies z.ZodType<MachineCreateInput>
+}) satisfies z.ZodType<MachineCreateIn>
 
-export const createMachine = ({
+export const createMachine = async ({
   data,
 }: {
-  data: MachineCreateInput
-}): Promise<MachineCreateResult> => {
-  return api.post("/api/machines/", data)
+  data: MachineCreateIn
+}): Promise<MachineCreateOut> => {
+  const res = await machineCreateMachine({ body: data, throwOnError: true })
+  return res.data
 }
 
 type UseCreateMachineOptions = {

@@ -1,12 +1,12 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { formatDistanceToNow } from "date-fns"
-import type { User } from "@/types/api"
+import type { UserOut } from "@/client"
 import type { DataTableFeatures } from "@/components/data-table/data-table-features"
 import { RoleBadge } from "./role-badge"
 import { StatusBadge } from "./status-badge"
 import { UserActions } from "./user-actions"
 
-const columnHelper = createColumnHelper<DataTableFeatures, User>()
+const columnHelper = createColumnHelper<DataTableFeatures, UserOut>()
 
 export const columns = columnHelper.columns([
   // User Column (firstname + lastname + email)

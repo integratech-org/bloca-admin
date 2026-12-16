@@ -1,5 +1,5 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import type { Machine } from "@/types/api"
+import type { MachineOut } from "@/client"
 import { MachinesRowActions } from "./machines-row-actions"
 import { TokenStatusBadge } from "./token-status-badge"
 import { format } from "date-fns"
@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import type { DataTableFeatures } from "@/components/data-table/data-table-features"
 
 // Use `accessor` for data columns and `display` for columns without one.
-const columnHelper = createColumnHelper<DataTableFeatures, Machine>()
+const columnHelper = createColumnHelper<DataTableFeatures, MachineOut>()
 
 export const columns = columnHelper.columns([
   columnHelper.accessor("name", {

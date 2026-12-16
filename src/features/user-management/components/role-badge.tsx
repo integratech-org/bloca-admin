@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import type { UserRole } from "../types"
-import type { Role } from "@/types/api"
+import type { RoleEnum } from "@/client"
 
 const roleLabels: Record<UserRole, string> = {
   system_admin: "System Admin",
@@ -22,7 +22,7 @@ const roleBadgeVariants = cva("", {
 })
 
 interface RoleBadgeProps extends VariantProps<typeof roleBadgeVariants> {
-  role: Role | null | undefined
+  role: RoleEnum | null | undefined
 }
 
 export function RoleBadge({ role }: RoleBadgeProps) {
