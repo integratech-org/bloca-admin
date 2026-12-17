@@ -11,8 +11,20 @@ import {
 import { MoreHorizontal, CheckCircle, Ban, Eye, Pencil } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import type { UserOut } from "@/client"
+import { useDisableUser } from "../api/disable-user"
+import { useEnableUser } from "../api/enable-user"
 
 export function UserActions({ user }: { user: UserOut }) {
+  const disableUserMutation = useDisableUser()
+  const enableUserMutation = useEnableUser()
+
+  const handleDisableUser = () => {
+    disableUserMutation.mutate({ userId: String(user.id) })
+  }
+
+  const handleEnableUser = () => {
+    enableUserMutation.mutate({ userId: String(user.id) })
+  }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
