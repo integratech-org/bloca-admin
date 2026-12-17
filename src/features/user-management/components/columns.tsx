@@ -15,9 +15,9 @@ export const columns = columnHelper.columns([
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         {/* Avatar circle */}
-        {row.original.avatar ? (
+        {row.original.avatar_url ? (
           <img
-            src={row.original.avatar}
+            src={row.original.avatar_url}
             alt={`${row.original.first_name} ${row.original.last_name}`}
             className="h-10 w-10 shrink-0 rounded-full object-cover"
           />
