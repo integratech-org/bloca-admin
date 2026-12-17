@@ -7,7 +7,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { CalendarIcon, ListFilter } from "lucide-react"
-import { DELETED, ROLES, STATUS } from "../constants"
+import { ROLES, STATUS } from "../constants"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useState } from "react"
 import type { DateRange } from "react-day-picker"
@@ -93,12 +93,10 @@ export function UsersFilters({ values, onApply }: Props) {
           <Button
             variant="outline"
             onClick={() => {
-              setDeleted("exclude")
               setShow("active")
               setRole("all")
               setDate(undefined)
               onApply({
-                deleted: "exclude",
                 show: "active",
                 role: "all",
                 date_joined_after: undefined,
@@ -261,7 +259,6 @@ export function UsersFilters({ values, onApply }: Props) {
             size="sm"
             onClick={() => {
               onApply({
-                deleted,
                 show,
                 role,
                 date_joined_after: date?.from
