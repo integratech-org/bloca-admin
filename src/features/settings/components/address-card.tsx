@@ -8,9 +8,47 @@ import {
 } from "@/components/ui/card"
 import { useState } from "react"
 import { AddressForm } from "./address-form"
+import { useUser } from "@/lib/auth"
+import { updateMeInputSchema, useUpdateMe } from "../api/update-me"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { DashRing } from "@/components/loading-ui/dash-ring"
 
 export function AddressCard() {
   const [isEditing, setIsEditing] = useState(false)
+  const { data: me } = useUser()
+
+  const updateMeMutation = useUpdateMe()
+
+  const form = useForm<z.infer<typeof updateMeInputSchema>>({
+    resolver: zodResolver(updateMeInputSchema),
+    values: {
+      address_line: me?.address_line ?? "",
+      barangay: me?.barangay ?? "",
+      city_municipality: me?.city_municipality ?? "",
+      province: me?.province ?? "",
+    },
+  })
+
+  function onSubmit(data: z.infer<typeof updateMeInputSchema>) {
+    if (!me) return
+
+    updateMeMutation.mutate(
+      { data },
+      {
+        onSuccess: () => {
+          form.reset(data)
+          setIsEditing(false)
+        },
+      }
+    )
+  }
+
+  function onCancel() {
+    form.reset()
+    setIsEditing(false)
+  }
 
   return (
     <Card>
@@ -18,22 +56,47 @@ export function AddressCard() {
         <div className="flex items-start justify-between gap-6">
           <CardTitle className="text-xl font-semibold">Address</CardTitle>
           <div className="flex items-center gap-2">
-            {isEditing && (
+            {isEditing ? (
+              <>
+                <Button
+                  key="cancel"
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={onCancel}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  key="save"
+                  type="submit"
+                  form="address-form"
+                  size="sm"
+                  disabled={
+                    updateMeMutation.isPending || !form.formState.isDirty
+                  }
+                >
+                  {updateMeMutation.isPending ? (
+                    <>
+                      <DashRing />
+                      Saving...
+                    </>
+                  ) : (
+                    "Save changes"
+                  )}
+                </Button>
+              </>
+            ) : (
               <Button
+                key="edit"
+                type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => setIsEditing(false)}
+                onClick={() => setIsEditing(true)}
               >
-                Cancel
+                Edit
               </Button>
             )}
-            <Button
-              variant={isEditing ? "default" : "outline"}
-              size="sm"
-              onClick={() => setIsEditing(!isEditing)}
-            >
-              {isEditing ? "Save changes" : "Edit"}
-            </Button>
           </div>
         </div>
         <CardDescription>
@@ -41,7 +104,7 @@ export function AddressCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <AddressForm key={isEditing ? "edit" : "view"} isEditing={isEditing} />
+        <AddressForm form={form} isEditing={isEditing} onSubmit={onSubmit} />
       </CardContent>
     </Card>
   )
