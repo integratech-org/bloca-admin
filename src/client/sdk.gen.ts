@@ -35,6 +35,12 @@ import type {
   MachineRestoreMachineResponses,
   MachineRevokeTokenData,
   MachineRevokeTokenResponses,
+  MachineStartMachineData,
+  MachineStartMachineErrors,
+  MachineStartMachineResponses,
+  MachineStopMachineData,
+  MachineStopMachineErrors,
+  MachineStopMachineResponses,
   MachineStreamData,
   MachineStreamResponses,
   MachineUpdateMachineData,
@@ -43,20 +49,28 @@ import type {
   UsersCreateUserResponses,
   UsersDeleteAvatarData,
   UsersDeleteAvatarResponses,
+  UsersDeleteMeAvatarData,
+  UsersDeleteMeAvatarResponses,
   UsersDeleteUserData,
   UsersDeleteUserResponses,
   UsersDisableUserData,
   UsersDisableUserResponses,
   UsersEnableUserData,
   UsersEnableUserResponses,
+  UsersGetMeData,
+  UsersGetMeResponses,
   UsersGetUserData,
   UsersGetUserResponses,
   UsersGetUsersData,
   UsersGetUsersResponses,
   UsersRestoreUserData,
   UsersRestoreUserResponses,
+  UsersUpdateMeData,
+  UsersUpdateMeResponses,
   UsersUploadAvatarData,
   UsersUploadAvatarResponses,
+  UsersUploadMeAvatarData,
+  UsersUploadMeAvatarResponses,
 } from "./types.gen"
 
 export type Options<
@@ -415,6 +429,66 @@ export const machineRevokeToken = <ThrowOnError extends boolean = false>(
   })
 
 /**
+ * Start Machine
+ */
+export const machineStartMachine = <ThrowOnError extends boolean = false>(
+  options: Options<MachineStartMachineData, ThrowOnError>
+): RequestResult<
+  MachineStartMachineResponses,
+  MachineStartMachineErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    MachineStartMachineResponses,
+    MachineStartMachineErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    security: [
+      { name: "X-Session-Token", type: "apiKey" },
+      {
+        in: "cookie",
+        name: "sessionid",
+        type: "apiKey",
+      },
+    ],
+    url: "/api/machines/{machine_id}/commands/start/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  })
+
+/**
+ * Stop Machine
+ */
+export const machineStopMachine = <ThrowOnError extends boolean = false>(
+  options: Options<MachineStopMachineData, ThrowOnError>
+): RequestResult<
+  MachineStopMachineResponses,
+  MachineStopMachineErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    MachineStopMachineResponses,
+    MachineStopMachineErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    security: [
+      { name: "X-Session-Token", type: "apiKey" },
+      {
+        in: "cookie",
+        name: "sessionid",
+        type: "apiKey",
+      },
+    ],
+    url: "/api/machines/{machine_id}/commands/stop/",
+    ...options,
+  })
+
+/**
  * Stream
  */
 export const machineStream = <ThrowOnError extends boolean = false>(
@@ -483,6 +557,106 @@ export const usersCreateUser = <ThrowOnError extends boolean = false>(
     ...options,
     headers: {
       "Content-Type": "application/json",
+      ...options.headers,
+    },
+  })
+
+/**
+ * Get Me
+ */
+export const usersGetMe = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersGetMeData, ThrowOnError>
+): RequestResult<UsersGetMeResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).get<UsersGetMeResponses, unknown, ThrowOnError>({
+    responseType: "json",
+    security: [
+      { name: "X-Session-Token", type: "apiKey" },
+      {
+        in: "cookie",
+        name: "sessionid",
+        type: "apiKey",
+      },
+    ],
+    url: "/api/users/me/",
+    ...options,
+  })
+
+/**
+ * Update Me
+ */
+export const usersUpdateMe = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUpdateMeData, ThrowOnError>
+): RequestResult<UsersUpdateMeResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).patch<
+    UsersUpdateMeResponses,
+    unknown,
+    ThrowOnError
+  >({
+    responseType: "json",
+    security: [
+      { name: "X-Session-Token", type: "apiKey" },
+      {
+        in: "cookie",
+        name: "sessionid",
+        type: "apiKey",
+      },
+    ],
+    url: "/api/users/me/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  })
+
+/**
+ * Delete Me Avatar
+ */
+export const usersDeleteMeAvatar = <ThrowOnError extends boolean = false>(
+  options?: Options<UsersDeleteMeAvatarData, ThrowOnError>
+): RequestResult<UsersDeleteMeAvatarResponses, unknown, ThrowOnError> =>
+  (options?.client ?? client).delete<
+    UsersDeleteMeAvatarResponses,
+    unknown,
+    ThrowOnError
+  >({
+    security: [
+      { name: "X-Session-Token", type: "apiKey" },
+      {
+        in: "cookie",
+        name: "sessionid",
+        type: "apiKey",
+      },
+    ],
+    url: "/api/users/me/avatar/",
+    ...options,
+  })
+
+/**
+ * Upload Me Avatar
+ */
+export const usersUploadMeAvatar = <ThrowOnError extends boolean = false>(
+  options: Options<UsersUploadMeAvatarData, ThrowOnError>
+): RequestResult<UsersUploadMeAvatarResponses, unknown, ThrowOnError> =>
+  (options.client ?? client).post<
+    UsersUploadMeAvatarResponses,
+    unknown,
+    ThrowOnError
+  >({
+    ...formDataBodySerializer,
+    responseType: "json",
+    security: [
+      { name: "X-Session-Token", type: "apiKey" },
+      {
+        in: "cookie",
+        name: "sessionid",
+        type: "apiKey",
+      },
+    ],
+    url: "/api/users/me/avatar/",
+    ...options,
+    headers: {
+      "Content-Type": null,
       ...options.headers,
     },
   })
@@ -610,7 +784,6 @@ export const usersDeleteAvatar = <ThrowOnError extends boolean = false>(
     unknown,
     ThrowOnError
   >({
-    responseType: "json",
     security: [
       { name: "X-Session-Token", type: "apiKey" },
       {
