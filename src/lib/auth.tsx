@@ -1,13 +1,15 @@
 import { configureAuth } from "react-query-auth"
 import { getAuth, login, logout, type LoginPayload } from "./allauth"
 import { z } from "zod"
+import { usersGetMe } from "@/client"
 
 export const userKey = ["authenticated-user"]
 
 export async function userFn() {
   const res = await getAuth()
-  if (res.status === 200 && res.meta.is_authenticated) return res.data.user
-  return null
+  if (res.status !== 200 || !res.meta.is_authenticated) return null
+
+  return (await usersGetMe({ throwOnError: true })).data
 }
 
 export const signInInputSchema = z.object({
@@ -17,10 +19,9 @@ export const signInInputSchema = z.object({
 
 async function loginFn(payload: LoginPayload) {
   const res = await login(payload)
+  if (res.status !== 200) throw res
 
-  if (res.status === 200) return res.data.user
-
-  throw res
+  return (await usersGetMe({ throwOnError: true })).data
 }
 
 async function logoutFn() {

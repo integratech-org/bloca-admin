@@ -18,8 +18,10 @@ import {
 import { Link, useLocation } from "@tanstack/react-router"
 import { cn } from "@/lib/utils"
 import { useNavigate } from "@tanstack/react-router"
-import { useLogout } from "@/lib/auth"
+import { useLogout, useUser } from "@/lib/auth"
 import { useQueryClient } from "@tanstack/react-query"
+import { getInitials } from "@/lib/get-initials"
+import { getRoleLabel } from "@/config/roles"
 
 const items = [
   { to: "/settings/profile", label: "Profile", icon: User },
@@ -27,6 +29,7 @@ const items = [
 ]
 
 export function UserNav() {
+  const { data: me } = useUser()
   const pathname = useLocation({
     select: (location) => location.pathname,
   })
@@ -53,18 +56,18 @@ export function UserNav() {
                   className="size-9 rounded-full p-0 md:h-9 md:w-auto md:gap-2 md:pr-2.5"
                 >
                   <Avatar className="size-9 md:size-8">
-                    <AvatarImage src="#" alt="Avatar" />
+                    <AvatarImage src={me?.avatar ?? ""} alt="Avatar" />
                     <AvatarFallback className="bg-transparent">
-                      JD
+                      {getInitials(me?.full_name ?? "")}
                     </AvatarFallback>
                   </Avatar>
 
                   <span className="hidden min-w-0 flex-col items-start text-left leading-none md:flex">
                     <span className="truncate text-[13px] font-medium">
-                      John Doe
+                      {me?.full_name}
                     </span>
                     <span className="truncate text-[11px] text-muted-foreground">
-                      System Admin
+                      {getRoleLabel(me?.role ?? "")}
                     </span>
                   </span>
 
@@ -81,9 +84,11 @@ export function UserNav() {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
-              <p className="text-sm leading-none font-medium">John Doe</p>
+              <p className="text-sm leading-none font-medium">
+                {me?.full_name}
+              </p>
               <p className="text-xs leading-none text-muted-foreground">
-                johndoe@example.com
+                {me?.email}
               </p>
             </div>
           </DropdownMenuLabel>

@@ -9,8 +9,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { useUser } from "@/lib/auth"
+import { getInitials } from "@/lib/get-initials"
+import { getRoleLabel } from "@/config/roles"
 
 export function ProfileInformationCard() {
+  const { data: me } = useUser()
+
   return (
     <Card>
       <CardHeader>
@@ -24,14 +29,16 @@ export function ProfileInformationCard() {
       <CardContent className="flex flex-col gap-6">
         <div className="flex items-center gap-4">
           <Avatar className="size-20">
-            <AvatarImage src="https://github.com/shadcn.png" />
-            <AvatarFallback>CN</AvatarFallback>
+            <AvatarImage src={me?.avatar ?? ""} />
+            <AvatarFallback>{getInitials(me?.full_name ?? "")}</AvatarFallback>
           </Avatar>
 
           <div className="flex flex-col gap-2">
             <div>
-              <p className="text-lg font-medium">John Doe</p>
-              <p className="text-sm text-muted-foreground">System Admin</p>
+              <p className="text-lg font-medium">{me?.full_name}</p>
+              <p className="text-sm text-muted-foreground">
+                {getRoleLabel(me?.role ?? "")}
+              </p>
             </div>
             <Button type="button" variant="outline" size="sm">
               Change photo
@@ -47,8 +54,7 @@ export function ProfileInformationCard() {
                 id="firstName"
                 type="text"
                 placeholder="First name"
-                value="John"
-                defaultValue="John"
+                value={me?.first_name}
                 disabled
               />
             </Field>
@@ -58,8 +64,7 @@ export function ProfileInformationCard() {
                 id="lastName"
                 type="text"
                 placeholder="Last name"
-                value="Doe"
-                defaultValue="Doe"
+                value={me?.last_name}
                 disabled
               />
             </Field>
